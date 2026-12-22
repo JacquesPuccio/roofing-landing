@@ -4,6 +4,7 @@ import Image from "next/image";
 
 const APPS_SCRIPT_URL = "https://script.google.com/a/macros/iconroofinggroup.com/s/AKfycbwatJoFKoOr3a1nIZAB3MsTkmdcy28MU4RzAl-0QNrrsdjlYgRkU8nKSNb8UnDjoirvqw/exec";
 const FORMSPREE       = "https://formspree.io/f/meevgapa";
+const ATTR_KEYS       = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const PHONE_HREF      = "tel:+14074769166";
 const PHONE           = "(407) 476-9166";
 const WA_HREF         = "https://wa.me/14074769166?text=Hi%2C%20I%20need%20a%20roofing%20estimate.";
@@ -114,13 +115,42 @@ export default function Home() {
       window.gtag("event", "form_submit", { event_category: "lead", event_label: "roofing_form" });
     }
 
-    try {
-      await fetch(FORMSPREE, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: data,
-      });
-    } catch (_) {}
+    // Same lead chain as iconroofinggroup.com: /api/lead creates the Trello card with the
+    // roof report. Formspree stays as the backup (its email to admin@ becomes the card if
+    // /api/lead did not get through); the shared leadId keeps the two from duplicating.
+    const leadId = (window.crypto && window.crypto.randomUUID)
+      ? window.crypto.randomUUID()
+      : `orr-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const qs = new URLSearchParams(window.location.search);
+    const attribution = { landing_page: window.location.origin + window.location.pathname };
+    for (const k of ATTR_KEYS) { const v = qs.get(k); if (v) attribution[k] = v; }
+    if (document.referrer && !document.referrer.startsWith(window.location.origin)) attribution.referrer = document.referrer;
+    const fullName = String(data.get("name") || "").trim().split(/\s+/).filter(Boolean);
+    const lead = {
+      leadId,
+      firstName: fullName.shift() || "",
+      lastName: fullName.join(" "),
+      phone: String(data.get("phone") || ""),
+      email: String(data.get("email") || ""),
+      address: String(data.get("address") || ""),
+      service: String(data.get("service") || ""),
+      message: String(data.get("message") || ""),
+      attribution,
+    };
+    data.append("leadId", leadId);
+
+    const viaChain = fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+      signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined,
+    }).catch(() => {});
+    const viaFormspree = fetch(FORMSPREE, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+    }).catch(() => {});
+    await Promise.all([viaChain, viaFormspree]);
 
     if (APPS_SCRIPT_URL !== "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
       const params = new URLSearchParams();
