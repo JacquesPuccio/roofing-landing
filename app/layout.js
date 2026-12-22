@@ -13,6 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://orlando-roofrepair.com"),
+  alternates: { canonical: "/" },
   title: "Roof Repair Orlando | 24/7 Emergency Service",
   description:
     "Need roof repair in Orlando? Fast response, free estimates, licensed contractors. Call now.",

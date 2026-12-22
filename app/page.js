@@ -2,7 +2,6 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
-const APPS_SCRIPT_URL = "https://script.google.com/a/macros/iconroofinggroup.com/s/AKfycbwatJoFKoOr3a1nIZAB3MsTkmdcy28MU4RzAl-0QNrrsdjlYgRkU8nKSNb8UnDjoirvqw/exec";
 const FORMSPREE       = "https://formspree.io/f/meevgapa";
 const ATTR_KEYS       = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const PHONE_HREF      = "tel:+14074769166";
@@ -152,14 +151,6 @@ export default function Home() {
     }).catch(() => {});
     await Promise.all([viaChain, viaFormspree]);
 
-    if (APPS_SCRIPT_URL !== "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT") {
-      const params = new URLSearchParams();
-      data.forEach((v, k) => params.append(k, v));
-      try {
-        await fetch(APPS_SCRIPT_URL, { method: "POST", mode: "no-cors", body: params });
-      } catch (_) {}
-    }
-
     setSending(false);
     setFormSent(true);
   }
@@ -168,7 +159,7 @@ export default function Home() {
     { q: "How quickly can you respond to an emergency leak?", a: "We offer same-day emergency service in the Orlando metro area. Call us at " + PHONE + " and we'll dispatch a team within hours." },
     { q: "Do you work with insurance companies?", a: "Yes — we work directly with Citizens, State Farm, Allstate, Heritage, Universal, and Farmers. We handle the paperwork and inspections so you don't have to." },
     { q: "What areas do you serve?", a: "We serve all of Orlando and Central Florida including Kissimmee, Sanford, Altamonte Springs, Oviedo, Winter Park, Maitland, Apopka, Clermont, Lake Mary, Longwood, and more." },
-    { q: "Is your company licensed and insured?", a: "Absolutely. We are fully licensed (License #C1332825) and insured in the State of Florida. We are also GAF Master Elite certified and BBB accredited." },
+    { q: "Is your company licensed and insured?", a: "Absolutely. We are fully licensed (License #CCC1337836) and insured in the State of Florida. We are also GAF Certified and BBB accredited." },
     { q: "How much does a roof repair cost?", a: "Costs vary by damage type and scope. We provide free, no-obligation estimates. Most minor repairs range from $300–$900. Call or fill out the form for a precise quote." },
   ];
 
@@ -260,7 +251,7 @@ export default function Home() {
               <CheckItem>Same-Day Emergency Service Available</CheckItem>
               <CheckItem>Free Roof Inspection & Written Estimate</CheckItem>
               <CheckItem>Works With All Major Insurance Companies</CheckItem>
-              <CheckItem>GAF Master Elite + BBB Accredited</CheckItem>
+              <CheckItem>GAF Certified + BBB Accredited</CheckItem>
             </ul>
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <a href={PHONE_HREF} onClick={trackCall} className="bg-accent hover:bg-accent-dark text-white px-8 py-4 rounded-xl font-bold text-lg text-center shadow-lg shadow-accent/30">
@@ -270,7 +261,7 @@ export default function Home() {
                 Get Written Quote
               </a>
             </div>
-            <p className="mt-4 text-xs text-white/50">License #C1332825 • Serving Orlando & Central Florida</p>
+            <p className="mt-4 text-xs text-white/50">License #CCC1337836 • Serving Orlando & Central Florida</p>
           </div>
 
           {/* Form */}
@@ -393,7 +384,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: "⚡", title: "Same-Day Response", desc: "We dispatch within hours. Your roof emergency is our priority." },
-              { icon: "🛡️", title: "Licensed & Insured", desc: "Fully licensed in Florida (#C1332825). You're fully protected." },
+              { icon: "🛡️", title: "Licensed & Insured", desc: "Fully licensed in Florida (#CCC1337836). You're fully protected." },
               { icon: "⭐", title: "5-Star Rated", desc: "Hundreds of 5-star reviews from Orlando homeowners." },
               { icon: "📋", title: "Free Estimates", desc: "No-obligation written estimates with transparent pricing." },
             ].map((w) => (
@@ -434,17 +425,18 @@ export default function Home() {
           <div className="text-center mb-12 fade-up">
             <p className="text-accent font-bold text-sm uppercase tracking-widest mb-2">Reviews</p>
             <h2 className="text-3xl md:text-4xl font-extrabold">What Orlando Homeowners Say</h2>
+            <p className="mt-3 text-white/70 text-sm">4.9 on Google · 200+ reviews</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: "Maria G.", city: "Orlando, FL", text: "Called Icon Roofing after a huge storm. They were at my house within 2 hours and fixed the leak same day. Amazing service!" },
-              { name: "Carlos R.", city: "Kissimmee, FL", text: "They handled everything with my insurance company. Zero stress. My roof looks brand new and the price was fair." },
-              { name: "Jennifer T.", city: "Winter Park, FL", text: "Professional, fast, and honest. They gave me a detailed estimate and did exactly what they promised. Highly recommend!" },
+              { name: "Howard R.", text: "The whole process was quick, smooth and efficient. There was great customer service and communication. We would highly recommend ICON Roofing Group and special thanks to Lyban for all his care and attention." },
+              { name: "Matthew B.", text: "Excellent level of service and quality. I have a large roof and they stripped, repaired and installed my new roof in around 11 hours." },
+              { name: "Daniel B.", text: "My house was under contract therefore, the roof had to be done by a specific date. Lyban and his team were able to finish my roof in a day. Lyban walk me thru the whole process. Very professional on his end in always checking up with me…" },
             ].map((t) => (
               <div key={t.name} className="bg-white/10 rounded-2xl p-6 fade-up">
                 <Stars />
                 <p className="mt-3 text-white/80 text-sm leading-relaxed">&ldquo;{t.text}&rdquo;</p>
-                <p className="mt-4 font-bold text-sm">{t.name} <span className="text-white/50 font-normal">— {t.city}</span></p>
+                <p className="mt-4 font-bold text-sm">{t.name} <span className="text-white/50 font-normal">— Google review</span></p>
               </div>
             ))}
           </div>
@@ -509,7 +501,7 @@ export default function Home() {
             <p className="text-white/60 text-sm leading-relaxed">
               Orlando&apos;s trusted roofing experts. Licensed, insured, and certified. We fix roofs fast and right.
             </p>
-            <p className="text-white/40 text-xs mt-3">License #C1332825</p>
+            <p className="text-white/40 text-xs mt-3">License #CCC1337836</p>
           </div>
           <div>
             <h4 className="font-bold mb-4">Services</h4>
