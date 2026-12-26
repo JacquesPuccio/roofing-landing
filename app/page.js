@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { FAQS } from "./faqs";
 
 const FORMSPREE       = "https://formspree.io/f/meevgapa";
 const ATTR_KEYS       = ["gclid", "gbraid", "wbraid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
@@ -155,13 +156,7 @@ export default function Home() {
     setFormSent(true);
   }
 
-  const faqs = [
-    { q: "How quickly can you respond to an emergency leak?", a: "We offer same-day emergency service in the Orlando metro area. Call us at " + PHONE + " and we'll dispatch a team within hours." },
-    { q: "Do you work with insurance companies?", a: "Yes — we work directly with Citizens, State Farm, Allstate, Heritage, Universal, and Farmers. We handle the paperwork and inspections so you don't have to." },
-    { q: "What areas do you serve?", a: "We serve all of Orlando and Central Florida including Kissimmee, Sanford, Altamonte Springs, Oviedo, Winter Park, Maitland, Apopka, Clermont, Lake Mary, Longwood, and more." },
-    { q: "Is your company licensed and insured?", a: "Absolutely. We are fully licensed (License #CCC1337836) and insured in the State of Florida. We are also GAF Certified and BBB accredited." },
-    { q: "How much does a roof repair cost?", a: "Costs vary by damage type and scope. We provide free, no-obligation estimates. Most minor repairs range from $300–$900. Call or fill out the form for a precise quote." },
-  ];
+  const faqs = FAQS;
 
   return (
     <>
@@ -515,7 +510,8 @@ export default function Home() {
           </div>
           <div>
             <h4 className="font-bold mb-4">Contact Us</h4>
-            <p className="text-white/60 text-sm mb-2">Orlando & Central Florida</p>
+            <p className="text-white/60 text-sm mb-2">4700 Millenia Blvd, Suite 500<br />Orlando, FL 32839</p>
+            <p className="text-white/60 text-sm mb-2">Serving Orlando & Central Florida</p>
             <a href={PHONE_HREF} onClick={trackCall} className="text-accent font-bold text-lg hover:text-white block mb-2">
               <PhoneIcon />{PHONE}
             </a>
